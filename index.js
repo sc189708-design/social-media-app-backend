@@ -28,6 +28,11 @@ app.get('/find', async(req, res)=> {
     res.send(mydata)
 })
 
+app.get('/finduser', async (req, res)=> {
+    const myuser = await user.findOne({username: 'suraj'})
+    res.send(myuser)
+})
+
 app.get('/delete', async(req,res)=> {
     const mydel = await user
     .findOneAndDelete({username: 'suraj'})
