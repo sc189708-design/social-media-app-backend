@@ -27,8 +27,8 @@ router.post('/', protect, upload.single('image'), async (req, res) => {
 router.get('/', protect, async (req, res) => {
     try {
         const posts = await Post.find()
-            .populate('user', 'username profile_id')
-            .populate('comments.user', 'username')
+            .populate('user', 'username profile')
+            .populate('comments.user', 'username profile')
             .sort({ createdAt: -1 });
         res.status(200).json(posts)
     }
